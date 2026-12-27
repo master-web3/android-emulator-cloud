@@ -1,0 +1,42 @@
+name: Android Emulator
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+          nproc; free -h; df -h /
+      - name: Boot emulator and screenshot
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          heap-size: 512M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            adb shell getprop ro.build.version.release
+            adb shell getprop ro.product.model
+            adb shell wm size
+            adb shell am start -a android.intent.action.VIEW -d "https://example.com"
+            sleep 8
+            adb exec-out screencap -p > screenshot.png
+            ls -lh screenshot.png
+      - name: Upload screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-screenshot
+          path: screenshot.png
