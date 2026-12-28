@@ -1,0 +1,20 @@
+name: Touchable Android
+on:
+  workflow_dispatch:
+jobs:
+  touchable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start touchable emulator
+        run: bash touchable/start.sh
+      - name: Upload session
+        uses: actions/upload-artifact@v4
+        with:
+          name: touchable-session
+          path: session.json
+      - name: Keep session alive
+        run: |
+          echo "Touchable session live. Sleeping 55 minutes."
+          sleep 3300
