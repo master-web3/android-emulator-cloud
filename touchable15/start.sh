@@ -17,7 +17,7 @@ ls -l /dev/kvm; nproc; free -h
 
 echo "== install Xvfb + VNC + noVNC =="
 sudo apt-get update -qq
-sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb x11vnc novnc websockify > /tmp/apt.log 2>&1
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq xvfb x11vnc novnc websockify libgl1 libegl1 libgles2 libpulse0 libnss3 libxcomposite1 libxcursor1 libxi6 libxtst6 libasound2t64 > /tmp/apt.log 2>&1
 tail -2 /tmp/apt.log
 
 echo "== install Android SDK =="
@@ -56,9 +56,14 @@ echo "== start Xvfb + emulator =="
 Xvfb :99 -screen 0 1280x2400x24 > /tmp/xvfb.log 2>&1 &
 export DISPLAY=:99
 nohup emulator -avd touch15 -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -timezone "$TZ_NAME" > /tmp/emulator.log 2>&1 &
+EMU_PID=$!
+sleep 25
+echo "emulator pid $EMU_PID alive: $(kill -0 $EMU_PID 2>/dev/null && echo yes || echo NO)"
+tail -30 /tmp/emulator.log || true
+kill -0 $EMU_PID 2>/dev/null || { echo "emulator died"; exit 1; }
 
 echo "== wait for boot =="
-adb wait-for-device
+timeout 180 adb wait-for-device || { echo "adb timeout"; tail -50 /tmp/emulator.log; exit 1; }
 for i in $(seq 1 90); do
   BOOT="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
   echo "[$i] boot_completed=$BOOT"
