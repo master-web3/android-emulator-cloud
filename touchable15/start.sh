@@ -84,7 +84,14 @@ adb shell pm list packages | grep -E 'com.android.vending|com.google.android.gms
 PASS="$(head -c 64 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 8)"
 echo "== start VNC + noVNC =="
 x11vnc -display :99 -forever -shared -passwd "$PASS" -rfbport 5900 -bg -o /tmp/x11vnc.log
-websockify --web=/usr/share/novnc 6080 localhost:5900 > /tmp/websockify.log 2>&1 &
+cp -r /usr/share/novnc /tmp/novnc
+python3 - <<'PYEOF'
+import pathlib
+f=pathlib.Path('/tmp/novnc/vnc.html'); h=f.read_text()
+h=h.replace('</head>','<style>#noVNC_container{width:100vw!important;height:100dvh!important;overflow:auto!important}canvas{max-width:100vw!important;height:auto!important}</style></head>')
+f.write_text(h)
+PYEOF
+websockify --web=/tmp/novnc 6080 localhost:5900 > /tmp/websockify.log 2>&1 &
 sleep 3
 curl -fsS -o /dev/null -w 'novnc http %{http_code}\n' http://localhost:6080/vnc.html
 
