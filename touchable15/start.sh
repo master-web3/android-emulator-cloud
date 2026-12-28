@@ -110,9 +110,15 @@ for i in $(seq 1 30); do
   URL2="$(grep -oE 'https://[a-z0-9.-]+\.lhr\.life' /tmp/tunnel2.log | head -1 || true)"
   [ -n "$URL2" ] && break; sleep 2
 done
+nohup ssh -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -R 80:localhost:6080 serveo.net > /tmp/tunnel3.log 2>&1 &
+URL3=""
+for i in $(seq 1 30); do
+  URL3="$(grep -oE 'https://[a-z0-9.-]+\.serveousercontent\.com' /tmp/tunnel3.log | head -1 || true)"
+  [ -n "$URL3" ] && break; sleep 2
+done
 [ -n "$URL" ] || { echo "tunnel failed"; cat /tmp/tunnel.log; exit 1; }
 
 cat > session.json <<EOF
-{"url": "$URL/vnc.html?autoconnect=true", "url2": "$URL2/vnc.html?autoconnect=true", "password": "$PASS", "image": "sdk android-35 google_apis_playstore", "device": "$DEVICE_PROFILE", "android": "15", "timezone": "$TZ_NAME", "locale": "$LOCALE"}
+{"url": "$URL/vnc.html?autoconnect=true", "url2": "$URL2/vnc.html?autoconnect=true", "url3": "$URL3/vnc.html?autoconnect=true", "password": "$PASS", "image": "sdk android-35 google_apis_playstore", "device": "$DEVICE_PROFILE", "android": "15", "timezone": "$TZ_NAME", "locale": "$LOCALE"}
 EOF
 echo "session.json written"
