@@ -24,7 +24,7 @@ echo "== start container =="
 docker rm -f "$NAME" >/dev/null 2>&1 || true
 docker run -d \
   -p 6080:6080 \
-  -e EMULATOR_DEVICE="Samsung Galaxy S10" \
+  -e EMULATOR_DEVICE="Nexus 5" \
   -e WEB_VNC=true \
   -e VNC_PASSWORD="$PASS" \
   --device /dev/kvm \
@@ -66,6 +66,6 @@ echo "tunnel up"
 
 # Session file is uploaded as a private workflow artifact; the password is never printed to logs.
 cat > session.json <<EOF
-{"url": "$URL/?autoconnect=true", "password": "$PASS", "image": "$IMAGE", "device": "Samsung Galaxy S10", "android": "14"}
+{"url": "$URL/?autoconnect=true&resize=scale", "password": "$PASS", "image": "$IMAGE", "device": "Nexus 5", "android": "14"}
 EOF
 echo "session.json written"
