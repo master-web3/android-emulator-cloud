@@ -1,0 +1,40 @@
+name: Touchable Android 15
+
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: Device profile
+        type: choice
+        default: pixel_9
+        options: [pixel_9, pixel_8, pixel_7, pixel_6]
+      timezone:
+        description: Time zone
+        type: string
+        default: Africa/Bujumbura
+      locale:
+        description: Locale
+        type: string
+        default: en-US
+
+jobs:
+  touchable15:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start touchable Android 15
+        env:
+          DEVICE_PROFILE: ${{ inputs.device }}
+          TZ_NAME: ${{ inputs.timezone }}
+          LOCALE: ${{ inputs.locale }}
+        run: bash touchable15/start.sh
+      - name: Upload session link
+        uses: actions/upload-artifact@v4
+        with:
+          name: touchable15-session
+          path: session.json
+      - name: Keep session alive
+        run: |
+          echo "Touchable Android 15 live. Sleeping 5 hours 20 minutes."
+          sleep 19200
