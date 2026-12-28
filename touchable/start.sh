@@ -64,8 +64,18 @@ done
 [ -n "$URL" ] || { echo "tunnel url not found"; cat /tmp/tunnel.log; exit 1; }
 echo "tunnel up"
 
+echo "== start backup tunnel (localhost.run) =="
+nohup ssh -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes -R 80:localhost:6080 nokey@localhost.run > /tmp/tunnel2.log 2>&1 &
+URL2=""
+for i in $(seq 1 30); do
+  URL2="$(grep -oE 'https://[a-z0-9.-]+\.lhr\.life' /tmp/tunnel2.log | head -1 || true)"
+  [ -n "$URL2" ] && break
+  sleep 2
+done
+echo "backup tunnel: ${URL2:-none}"
+
 # Session file is uploaded as a private workflow artifact; the password is never printed to logs.
 cat > session.json <<EOF
-{"url": "$URL/?autoconnect=true&resize=scale", "password": "$PASS", "image": "$IMAGE", "device": "Nexus 5", "android": "14"}
+{"url": "$URL/?autoconnect=true&resize=scale", "url2": "$URL2/?autoconnect=true&resize=scale", "password": "$PASS", "image": "$IMAGE", "device": "Nexus 5", "android": "14"}
 EOF
 echo "session.json written"
