@@ -4,7 +4,7 @@ on:
 jobs:
   touchable:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
       - name: Start touchable emulator
@@ -16,5 +16,5 @@ jobs:
           path: session.json
       - name: Keep session alive
         run: |
-          echo "Touchable session live. Sleeping 55 minutes."
-          sleep 3300
+          echo "Touchable session live. Sleeping 5 hours 40 minutes."
+          sleep 20400
