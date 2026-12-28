@@ -6,8 +6,8 @@ on:
       device:
         description: Device profile
         type: choice
-        default: pixel_9
-        options: [pixel_9, pixel_8, pixel_7, pixel_6]
+        default: samsung
+        options: [samsung, oppo, redmi, huawei, pixel_7, pixel_7_pro, pixel_6, pixel_6_pro]
       timezone:
         description: Time zone
         type: string
