@@ -55,7 +55,7 @@ grep -E 'hw.device|hw.lcd|hw.ramSize' "$CFG" || true
 echo "== start Xvfb + emulator =="
 Xvfb :99 -screen 0 1080x2340x24 > /tmp/xvfb.log 2>&1 &
 export DISPLAY=:99
-nohup emulator -avd touch15 -no-audio -no-boot-anim -gpu angle_indirect -accel on -timezone "$TZ_NAME" > /tmp/emulator.log 2>&1 &
+nohup emulator -avd touch15 -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -timezone "$TZ_NAME" > /tmp/emulator.log 2>&1 &
 EMU_PID=$!
 sleep 25
 echo "emulator pid $EMU_PID alive: $(kill -0 $EMU_PID 2>/dev/null && echo yes || echo NO)"
