@@ -34,7 +34,7 @@ export ANDROID_AVD_HOME="$HOME/.android/avd"
 mkdir -p "$ANDROID_AVD_HOME"
 BASE="$DEVICE_PROFILE"; LCD_W=""; LCD_H=""; LCD_D=""; MAN=""; MODEL=""
 case "$DEVICE_PROFILE" in
-  samsung) BASE="pixel_7"; LCD_W=720; LCD_H=1560; LCD_D=280; MAN="samsung"; MODEL="SM-S921B" ;;
+  samsung) BASE="pixel_7"; LCD_W=1080; LCD_H=2340; LCD_D=420; MAN="samsung"; MODEL="SM-S921B" ;;
   oppo)    BASE="pixel_7"; LCD_W=1080; LCD_H=2412; LCD_D=420; MAN="OPPO"; MODEL="CPH2625" ;;
   redmi)   BASE="pixel_7"; LCD_W=1080; LCD_H=2400; LCD_D=440; MAN="Xiaomi"; MODEL="24094RAD4G" ;;
   huawei)  BASE="pixel_7"; LCD_W=1080; LCD_H=2412; LCD_D=420; MAN="HUAWEI"; MODEL="BRA-AL00" ;;
@@ -53,7 +53,7 @@ fi
 grep -E 'hw.device|hw.lcd|hw.ramSize' "$CFG" || true
 
 echo "== start Xvfb + emulator =="
-Xvfb :99 -screen 0 720x1560x24 > /tmp/xvfb.log 2>&1 &
+Xvfb :99 -screen 0 1080x2340x24 > /tmp/xvfb.log 2>&1 &
 export DISPLAY=:99
 nohup emulator -avd touch15 -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on -timezone "$TZ_NAME" > /tmp/emulator.log 2>&1 &
 EMU_PID=$!
