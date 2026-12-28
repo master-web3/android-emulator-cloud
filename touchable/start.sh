@@ -76,6 +76,6 @@ echo "backup tunnel: ${URL2:-none}"
 
 # Session file is uploaded as a private workflow artifact; the password is never printed to logs.
 cat > session.json <<EOF
-{"url": "$URL/?autoconnect=true&resize=scale", "url2": "$URL2/?autoconnect=true&resize=scale", "password": "$PASS", "image": "$IMAGE", "device": "Nexus 5", "android": "14"}
+{"url": "$URL/?autoconnect=true", "url2": "$URL2/?autoconnect=true", "password": "$PASS", "image": "$IMAGE", "device": "Nexus 5", "android": "14"}
 EOF
 echo "session.json written"
