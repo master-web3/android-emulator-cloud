@@ -3,7 +3,7 @@
 # Full device options via env: DEVICE_PROFILE, TZ_NAME, LOCALE.
 set -euo pipefail
 
-DEVICE_PROFILE="${DEVICE_PROFILE:-pixel_9}"
+DEVICE_PROFILE="${DEVICE_PROFILE:-pixel_8}"
 TZ_NAME="${TZ_NAME:-Africa/Bujumbura}"
 LOCALE="${LOCALE:-en-US}"
 export ANDROID_HOME="$HOME/android-sdk"
@@ -30,7 +30,8 @@ sdkmanager "platform-tools" "emulator" "system-images;android-35;google_apis_pla
 tail -3 /tmp/sdk.log
 
 echo "== create AVD ($DEVICE_PROFILE) =="
-echo no | avdmanager create avd -n touch15 -k "system-images;android-35;google_apis_playstore;x86_64" -d "$DEVICE_PROFILE" --force
+avdmanager list device -c | head -40
+echo no | avdmanager create avd -n touch15 -k "system-images;android-35;google_apis_playstore;x86_64" -d "$DEVICE_PROFILE" --force || echo no | avdmanager create avd -n touch15 -k "system-images;android-35;google_apis_playstore;x86_64" -d pixel_8 --force
 # More RAM / cores for less lag
 CFG="$HOME/.android/avd/touch15.avd/config.ini"
 sed -i 's/^hw.ramSize=.*/hw.ramSize=6144/' "$CFG" || echo 'hw.ramSize=6144' >> "$CFG"
