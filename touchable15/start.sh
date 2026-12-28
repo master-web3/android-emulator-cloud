@@ -33,7 +33,9 @@ echo "== create AVD ($DEVICE_PROFILE) =="
 avdmanager list device -c | head -40
 echo no | avdmanager create avd -n touch15 -k "system-images;android-35;google_apis_playstore;x86_64" -d "$DEVICE_PROFILE" --force || echo no | avdmanager create avd -n touch15 -k "system-images;android-35;google_apis_playstore;x86_64" -d pixel_7_pro --force
 # More RAM / cores for less lag
-CFG="$HOME/.android/avd/touch15.avd/config.ini"
+CFG="$(find "$HOME/.android" -path "*touch15.avd/config.ini" 2>/dev/null | head -1)"
+echo "AVD config: ${CFG:-not found}"
+ls -la "$HOME/.android/avd/" 2>/dev/null || true
 sed -i 's/^hw.ramSize=.*/hw.ramSize=6144/' "$CFG" || echo 'hw.ramSize=6144' >> "$CFG"
 grep -q '^hw.cpu.ncore' "$CFG" && sed -i 's/^hw.cpu.ncore=.*/hw.cpu.ncore=4/' "$CFG" || echo 'hw.cpu.ncore=4' >> "$CFG"
 grep -q '^disk.dataPartition.size' "$CFG" && sed -i 's/^disk.dataPartition.size=.*/disk.dataPartition.size=16G/' "$CFG" || echo 'disk.dataPartition.size=16G' >> "$CFG"
